@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الشرق - النظام العسكري </title>
+    <meta name="description" content="نظام إدارة عسكرية ">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <style>
+        :root {
+            /* Military Color Palette */
+            --military-dark: #1a2e1a;
+            --military-primary: #2d5a35;
+            --military-secondary: #3d6b45;
+            --military-accent: #4a7c55;
+            --military-light: #5d8d65;
+            --military-gold: #d4af37;
+            --military-gold-dark: #b8941f;
+            --military-red: #8b0000;
+            --military-silver: #c0c0c0;
+            --military-gray: #4a5568;
+            --military-bg: #f7fafc;
+            --military-card: #ffffff;
+            --military-border: #e2e8f0;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--military-bg);
+            color: var(--military-dark);
+            line-height: 1.6;
+        }
+
+        .font-amiri { 
+            font-family: 'Amiri', serif; 
+            font-weight: 700;
+        }
+        
+        .font-cairo { 
+            font-family: 'Cairo', sans-serif; 
+        }
+
+        /* Military Theme Classes */
+        .bg-military-dark { background-color: var(--military-dark); }
+        .bg-military-primary { background-color: var(--military-primary); }
+        .bg-military-secondary { background-color: var(--military-secondary); }
+        .bg-military-accent { background-color: var(--military-accent); }
+        .bg-military-gold { background-color: var(--military-gold); }
+        .bg-military-red { background-color: var(--military-red); }
+        .bg-military-card { background-color: var(--military-card); }
+        
+        .text-military-dark { color: var(--military-dark); }
+        .text-military-primary { color: var(--military-primary); }
+        .text-military-gold { color: var(--military-gold); }
+        .text-military-red { color: var(--military-red); }
+        .text-military-silver { color: var(--military-silver); }
+        
+        .border-military-gold { border-color: var(--military-gold); }
+        .border-military-primary { border-color: var(--military-primary); }
+
+        /* Enhanced Components */
+        .military-card {
+            background: var(--military-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid var(--military-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .military-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--military-gold), var(--military-primary));
+        }
+
+        .military-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--military-gold);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--military-primary), var(--military-secondary));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--military-secondary), var(--military-accent));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--military-gold), var(--military-gold-dark));
+            color: var(--military-dark);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, var(--military-gold-dark), var(--military-gold));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--military-gold);
+            color: var(--military-gold);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--military-gold);
+            color: var(--military-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--military-red), #a91b0d);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #a91b0d, var(--military-red));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .system-card {
+            background: var(--military-card);
+            border-radius: 16px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .system-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--military-primary), var(--military-gold));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .system-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .system-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--military-gold);
+        }
+
+        .system-card.selected {
+            border-color: var(--military-primary);
+            background: linear-gradient(135deg, #f0f7f0, #ffffff);
+            transform: translateY(-4px);
+        }
+
+        .system-card.selected::before {
+            transform: scaleX(1);
+        }
+
+        .table-container {
+            background: var(--military-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid var(--military-border);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            background: linear-gradient(135deg, var(--military-primary), var(--military-secondary));
+            color: white;
+            padding: 16px;
+            text-align: right;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 3px solid var(--military-gold);
+        }
+
+        .table td {
+            padding: 16px;
+            text-align: right;
+            border-bottom: 1px solid var(--military-border);
+            transition: background-color 0.2s ease;
+        }
+
+        .table tr:hover td {
+            background-color: #f8fffe;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .badge-warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .badge-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--military-primary), var(--military-accent));
+            color: white;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .stat-card .stat-number {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 4px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Login Screen Enhancements */
+        .login-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--military-dark), var(--military-primary));
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(45, 90, 53, 0.1) 0%, transparent 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,0.02) 35px, rgba(255,255,255,0.02) 70px);
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 450px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .military-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--military-gold), var(--military-gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: var(--shadow-lg);
+            border: 3px solid var(--military-primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--military-primary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--military-border);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--military-gold);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+            background: white;
+        }
+
+        .header-gradient {
+            background: linear-gradient(135deg, var(--military-dark), var(--military-primary));
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--military-gold), var(--military-gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .admin-panel {
+            background: linear-gradient(135deg, #f8fafc, #edf2f7);
+            border: 2px solid var(--military-gold);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .admin-panel::before {
+            content: '⭐';
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--military-gold);
+            color: var(--military-dark);
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .user-item {
+            background: white;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 2px solid var(--military-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .user-item:hover {
+            border-color: var(--military-gold);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+            border: 2px solid var(--military-gold);
+            position: relative;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--military-gold), var(--military-primary));
+        }
+
+        .hidden { 
+            display: none !important; 
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .error-message {
+            color: var(--military-red);
+            font-size: 14px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .success-message {
+            color: #059669;
+            font-size: 14px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateX(-20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-card {
+                padding: 24px;
+                margin: 16px;
+            }
+            
+            .system-card {
+                padding: 16px;
+            }
+            
+            .btn {
+                padding: 10px 16px;
+                font-size: 12px;
+            }
+            
+            .table th,
+            .table td {
+                padding: 12px 8px;
+                font-size: 14px;
+            }
+            
+            .stat-card .stat-number {
+                font-size: 28px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--military-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--military-primary), var(--military-gold));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--military-gold), var(--military-primary));
+        }
+    </style>
+</head>
+<body class="font-cairo" dir="rtl">
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-card fade-in">
+            <div class="text-center mb-8">
+                <div class="military-logo">
+                    <i data-lucide="shield" class="h-10 w-10 text-military-dark"></i>
+                </div>
+                <h1 class="text-4xl font-bold text-military-primary font-amiri mb-2">إدارة الشرق</h1>
+                <p class="text-military-gray text-lg">النظام العسكري </p>
+                <div class="w-20 h-1 bg-military-gold mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div id="login-form-container">
+                <form id="login-form" class="mb-6">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="user" class="inline w-4 h-4 ml-2"></i>
+                            اسم المستخدم
+                        </label>
+                        <input type="text" id="login-username" class="form-input" required placeholder="أدخل اسم المستخدم">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="lock" class="inline w-4 h-4 ml-2"></i>
+                            كلمة المرور
+                        </label>
+                        <input type="password" id="login-password" class="form-input" required placeholder="أدخل كلمة المرور">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full justify-center">
+                        <i data-lucide="log-in" class="h-5 w-5"></i>
+                        دخول النظام
+                    </button>
+                    <div id="login-error" class="error-message hidden"></div>
+                </form>
+
+                <div class="text-center mb-6">
+                    <button id="show-register" class="text-military-primary hover:text-military-gold text-sm font-semibold transition-colors">
+                        <i data-lucide="user-plus" class="inline w-4 h-4 ml-1"></i>
+                        إنشاء حساب جديد
+                    </button>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-4 border-2 border-military-border">
+                    <h4 class="font-bold mb-3 text-military-primary">حسابات تجريبية:</h4>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-semibold"> ---:</span>
+                            <code class="bg-military-primary text-white px-2 py-1 rounded text-xs">---</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-semibold">مستخدم عادي:</span>
+                            <code class="bg-military-gold text-military-dark px-2 py-1 rounded text-xs">user / user123</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="register-form-container" class="hidden">
+                <form id="register-form" class="mb-4">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="user" class="inline w-4 h-4 ml-2"></i>
+                            اسم المستخدم
+                        </label>
+                        <input type="text" id="register-username" class="form-input" required placeholder="اختر اسم المستخدم">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="id-card" class="inline w-4 h-4 ml-2"></i>
+                            الاسم الكامل
+                        </label>
+                        <input type="text" id="register-fullname" class="form-input" required placeholder="أدخل الاسم الكامل">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="lock" class="inline w-4 h-4 ml-2"></i>
+                            كلمة المرور
+                        </label>
+                        <input type="password" id="register-password" class="form-input" required placeholder="أدخل كلمة المرور (6 أحرف على الأقل)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="check-circle" class="inline w-4 h-4 ml-2"></i>
+                            تأكيد كلمة المرور
+                        </label>
+                        <input type="password" id="register-confirm-password" class="form-input" required placeholder="أعد إدخال كلمة المرور">
+                    </div>
+                    <button type="submit" class="btn btn-gold w-full justify-center">
+                        <i data-lucide="user-plus" class="h-5 w-5"></i>
+                        إنشاء الحساب
+                    </button>
+                    <div id="register-error" class="error-message hidden"></div>
+                    <div id="register-success" class="success-message hidden"></div>
+                </form>
+
+                <div class="text-center">
+                    <button id="show-login" class="text-military-primary hover:text-military-gold text-sm font-semibold transition-colors">
+                        <i data-lucide="arrow-right" class="inline w-4 h-4 ml-1"></i>
+                        العودة لتسجيل الدخول
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="hidden">
+        <!-- Enhanced Header -->
+        <header class="header-gradient">
+            <div class="container mx-auto px-6">
+                <div class="flex items-center justify-between h-24">
+                    <div class="flex items-center space-x-6 space-x-reverse">
+                        <div class="military-logo">
+                            <i data-lucide="shield" class="h-10 w-10 text-military-dark"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-3xl font-bold text-white font-amiri">إدارة الشرق</h1>
+                            <p class="text-military-gold text-sm font-semibold">النظام العسكري </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-6 space-x-reverse">
+                        <div class="text-white text-sm">
+                            <div class="font-bold text-lg" id="user-display-name"></div>
+                            <div class="text-military-gold font-semibold" id="user-role"></div>
+                        </div>
+                        <div class="user-avatar">
+                            <i data-lucide="user" class="h-6 w-6 text-military-dark"></i>
+                        </div>
+                        <button class="btn btn-outline" onclick="logout()">
+                            <i data-lucide="log-out" class="h-5 w-5"></i>
+                            خروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container mx-auto px-6 py-8">
+            <!-- Enhanced Welcome Section -->
+            <div class="mb-8 slide-in">
+                <div class="military-card p-8">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-4xl font-bold text-military-primary mb-3 font-amiri">
+                                مرحباً بك في إدارة الشرق
+                            </h2>
+                            <p class="text-military-gray text-lg" id="welcome-message">
+                                نظام إدارة عسكرية متكامل مع قاعدة بيانات محلية آمنة
+                            </p>
+                        </div>
+                        <div class="hidden md:block">
+                            <div class="w-24 h-24 bg-military-gold rounded-full flex items-center justify-center">
+                                <i data-lucide="command" class="h-12 w-12 text-military-dark"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Admin Panel -->
+            <div id="admin-panel" class="admin-panel hidden slide-in">
+                <h3 class="text-2xl font-bold text-military-primary mb-6 font-amiri">
+                    <i data-lucide="settings" class="inline h-6 w-6 ml-3"></i>
+                    مركز القيادة والتحكم
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <button class="btn btn-primary" onclick="showUserManagement()">
+                        <i data-lucide="users" class="h-5 w-5"></i>
+                        إدارة المستخدمين
+                    </button>
+                    <button class="btn btn-gold" onclick="exportData()">
+                        <i data-lucide="download" class="h-5 w-5"></i>
+                        تصدير البيانات
+                    </button>
+                    <button class="btn btn-danger" onclick="clearAllData()">
+                        <i data-lucide="trash-2" class="h-5 w-5"></i>
+                        مسح النظام
+                    </button>
+                </div>
+            </div>
+
+            <!-- Enhanced Systems Grid -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-3xl font-bold text-military-primary font-amiri">الوحدات العسكرية</h3>
+                    <button id="add-personnel-btn" class="btn btn-primary" onclick="showAddPersonnelModal()">
+                        <i data-lucide="plus" class="h-5 w-5"></i>
+                        إضافة فرد جديد
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                    <div class="system-card slide-in" onclick="selectSystem('lakhwiya')" data-system="lakhwiya">
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="w-16 h-16 bg-military-primary rounded-full flex items-center justify-center">
+                                <i data-lucide="star" class="h-8 w-8 text-white"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-military-primary mb-3 text-center">وحدة لخويا</h4>
+                        <p class="text-military-gray text-sm text-center mb-4">الوحدة العسكرية المتخصصة</p>
+                        <div class="text-center">
+                            <span class="text-3xl font-bold text-military-gold" id="lakhwiya-count">0</span>
+                            <span class="text-military-gray text-sm block font-semibold">فرد</span>
+                        </div>
+                    </div>
+
+                    <div class="system-card slide-in" onclick="selectSystem('traffic')" data-system="traffic">
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="w-16 h-16 bg-military-primary rounded-full flex items-center justify-center">
+                                <i data-lucide="car" class="h-8 w-8 text-white"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-military-primary mb-3 text-center">شرطة المرور</h4>
+                        <p class="text-military-gray text-sm text-center mb-4">وحدة تنظيم المرور العسكري</p>
+                        <div class="text-center">
+                            <span class="text-3xl font-bold text-military-gold" id="traffic-count">0</span>
+                            <span class="text-military-gray text-sm block font-semibold">فرد</span>
+                        </div>
+                    </div>
+
+                    <div class="system-card slide-in" onclick="selectSystem('special_forces')" data-system="special_forces">
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="w-16 h-16 bg-military-primary rounded-full flex items-center justify-center">
+                                <i data-lucide="shield" class="h-8 w-8 text-white"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-military-primary mb-3 text-center">القوات الخاصة</h4>
+                        <p class="text-military-gray text-sm text-center mb-4">الوحدة التكتيكية المتقدمة</p>
+                        <div class="text-center">
+                            <span class="text-3xl font-bold text-military-gold" id="special_forces-count">0</span>
+                            <span class="text-military-gray text-sm block font-semibold">فرد</span>
+                        </div>
+                    </div>
+
+                    <div class="system-card slide-in" onclick="selectSystem('fourth_system')" data-system="fourth_system">
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="w-16 h-16 bg-military-primary rounded-full flex items-center justify-center">
+                                <i data-lucide="settings" class="h-8 w-8 text-white"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-bold text-military-primary mb-3 text-center">الوحدة المساندة</h4>
+                        <p class="text-military-gray text-sm text-center mb-4">وحدة الدعم والإسناد</p>
+                        <div class="text-center">
+                            <span class="text-3xl font-bold text-military-gold" id="fourth_system-count">0</span>
+                            <span class="text-military-gray text-sm block font-semibold">فرد</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Statistics Section -->
+            <div class="mb-8">
+                <h3 class="text-3xl font-bold text-military-primary mb-8 font-amiri">
+                    <i data-lucide="bar-chart-3" class="inline h-8 w-8 ml-3"></i>
+                    المؤشرات الإستراتيجية
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="stat-card slide-in">
+                        <i data-lucide="users" class="h-12 w-12 mx-auto mb-4"></i>
+                        <h4 class="font-bold">إجمالي الأفراد</h4>
+                        <p class="stat-number" id="total-personnel">0</p>
+                    </div>
+                    <div class="stat-card slide-in">
+                        <i data-lucide="trending-up" class="h-12 w-12 mx-auto mb-4"></i>
+                        <h4 class="font-bold">متوسط الأداء</h4>
+                        <p class="stat-number" id="average-points">0</p>
+                    </div>
+                    <div class="stat-card slide-in">
+                        <i data-lucide="medal" class="h-12 w-12 mx-auto mb-4"></i>
+                        <h4 class="font-bold">المتميزون</h4>
+                        <p class="stat-number" id="top-performers">0</p>
+                    </div>
+                    <div class="stat-card slide-in">
+                        <i data-lucide="user-check" class="h-12 w-12 mx-auto mb-4"></i>
+                        <h4 class="font-bold">المستخدمين</h4>
+                        <p class="stat-number" id="registered-users">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Personnel Management -->
+            <div class="military-card p-8">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-2xl font-bold text-military-primary font-amiri">
+                        <i data-lucide="clipboard-list" class="inline h-6 w-6 ml-3"></i>
+                        سجل الأفراد العسكريين
+                    </h3>
+                    <div class="flex gap-4">
+                        <select id="system-filter" class="px-4 py-3 border-2 border-military-border rounded-lg font-semibold" onchange="filterPersonnel()">
+                            <option value="">جميع الوحدات</option>
+                            <option value="lakhwiya">وحدة لخويا</option>
+                            <option value="traffic">شرطة المرور</option>
+                            <option value="special_forces">القوات الخاصة</option>
+                            <option value="fourth_system">الوحدة المساندة</option>
+                        </select>
+                        <div class="relative">
+                            <i data-lucide="search" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-military-gray h-5 w-5"></i>
+                            <input type="text" id="search-input" placeholder="البحث في السجلات..." 
+                                   class="pl-12 pr-4 py-3 border-2 border-military-border rounded-lg font-medium w-64" 
+                                   oninput="searchPersonnel()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th><i data-lucide="hash" class="inline w-4 h-4 ml-2"></i>الرقم العسكري</th>
+                                <th><i data-lucide="user" class="inline w-4 h-4 ml-2"></i>الاسم</th>
+                                <th><i data-lucide="award" class="inline w-4 h-4 ml-2"></i>الرتبة</th>
+                                <th><i data-lucide="building" class="inline w-4 h-4 ml-2"></i>الوحدة</th>
+                                <th><i data-lucide="target" class="inline w-4 h-4 ml-2"></i>النقاط</th>
+                                <th><i data-lucide="activity" class="inline w-4 h-4 ml-2"></i>الحالة</th>
+                                <th><i data-lucide="calendar" class="inline w-4 h-4 ml-2"></i>تاريخ التسجيل</th>
+                                <th><i data-lucide="user-check" class="inline w-4 h-4 ml-2"></i>المضاف بواسطة</th>
+                                <th><i data-lucide="settings" class="inline w-4 h-4 ml-2"></i>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="personnel-table">
+                            <!-- Data populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="no-personnel" class="text-center py-12 text-military-gray hidden">
+                    <i data-lucide="users" class="h-20 w-20 mx-auto mb-6 text-military-border"></i>
+                    <h4 class="text-xl font-bold mb-4">لا توجد سجلات</h4>
+                    <p class="mb-6">لم يتم تسجيل أي أفراد في النظام حتى الآن</p>
+                    <button id="add-first-personnel-btn" class="btn btn-primary" onclick="showAddPersonnelModal()">
+                        <i data-lucide="plus" class="h-5 w-5"></i>
+                        تسجيل أول فرد
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Add Personnel Modal -->
+    <div id="add-personnel-modal" class="modal-overlay hidden" onclick="hideAddPersonnelModal()">
+        <div class="modal-content fade-in" onclick="event.stopPropagation()">
+            <h3 class="text-2xl font-bold text-military-primary mb-6 font-amiri">
+                <i data-lucide="user-plus" class="inline h-6 w-6 ml-3"></i>
+                تسجيل فرد جديد
+            </h3>
+            <form id="personnel-form">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="hash" class="inline w-4 h-4 ml-2"></i>
+                            الرقم العسكري
+                        </label>
+                        <input type="text" id="military-id" required class="form-input" placeholder="مثال: 123456">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="user" class="inline w-4 h-4 ml-2"></i>
+                            الاسم الكامل
+                        </label>
+                        <input type="text" id="name" required class="form-input" placeholder="الاسم الثلاثي">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="award" class="inline w-4 h-4 ml-2"></i>
+                            الرتبة العسكرية
+                        </label>
+<select id="rank" required class="form-input">
+    <option value="">اختر الرتبة</option>
+    <option value="first_team">فريق أول</option>
+    <option value="team">فريق</option>
+    <option value="brigadier">لواء</option>
+    <option value="brigadier_general">عميد</option>
+    <option value="colonel">عقيد</option>
+    <option value="lieutenant_colonel">مقدم</option>
+    <option value="major">رائد</option>
+    <option value="captain">نقيب</option>
+    <option value="first_lieutenant">ملازم أول</option>
+    <option value="second_lieutenant">ملازم ثاني</option>
+    <option value="officer_candidate">مرشح ضابط</option>
+    <option value="first_agent">وكيل أول</option>
+    <option value="second_agent">وكيل ثاني</option>
+    <option value="sergeant">رقيب</option>
+    <option value="corporal">عريف</option>
+    <option value="agent_corporal">وكيل عريف</option>
+    <option value="soldier">جندي</option>
+</select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="building" class="inline w-4 h-4 ml-2"></i>
+                            الوحدة العسكرية
+                        </label>
+                        <select id="system-type" required class="form-input">
+                            <option value="">اختر الوحدة</option>
+                            <option value="lakhwiya">وحدة لخويا</option>
+                            <option value="traffic">شرطة المرور</option>
+                            <option value="special_forces">القوات الخاصة</option>
+                            <option value="fourth_system">الوحدة المساندة</option>
+                        </select>
+                    </div>
+                    <div class="form-group md:col-span-2">
+                        <label class="form-label">
+                            <i data-lucide="target" class="inline w-4 h-4 ml-2"></i>
+                            نقاط الأداء (0-100)
+                        </label>
+                        <input type="number" id="points" min="0" max="100" value="75" class="form-input">
+                    </div>
+                </div>
+                <div id="personnel-error" class="error-message hidden"></div>
+                <div class="flex gap-4 mt-8">
+                    <button type="submit" class="btn btn-primary flex-1 justify-center">
+                        <i data-lucide="check" class="h-5 w-5"></i>
+                        تسجيل الفرد
+                    </button>
+                    <button type="button" class="btn btn-outline flex-1 justify-center" onclick="hideAddPersonnelModal()">
+                        <i data-lucide="x" class="h-5 w-5"></i>
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Enhanced User Management Modal -->
+    <div id="user-management-modal" class="modal-overlay hidden" onclick="hideUserManagement()">
+        <div class="modal-content fade-in" onclick="event.stopPropagation()">
+            <h3 class="text-2xl font-bold text-military-primary mb-6 font-amiri">
+                <i data-lucide="users" class="inline h-6 w-6 ml-3"></i>
+                إدارة مستخدمي النظام
+            </h3>
+            <div id="users-list">
+                <!-- Users will be populated here -->
+            </div>
+            <div class="flex justify-end mt-8">
+                <button class="btn btn-outline" onclick="hideUserManagement()">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced LocalStorage Database Class
+        class MilitaryDB {
+            constructor() {
+                this.keys = {
+                    users: 'eastern_military_users',
+                    personnel: 'eastern_military_personnel',
+                    currentUser: 'eastern_military_current_user',
+                    systemSettings: 'eastern_military_settings'
+                };
+                
+                this.initDefaults();
+            }
+
+            initDefaults() {
+                if (!this.getUsers().length) {
+                    const defaultUsers = [
+                        {
+                            id: 'admin-001',
+                            username: 'admin',
+                            password: 'admin123',
+                            fullName: 'القائد العام للنظام',
+                            role: 'admin',
+                            rank: 'عميد',
+                            createdAt: new Date().toISOString()
+                        },
+                        {
+                            id: 'user-001',
+                            username: 'user',
+                            password: 'user123',
+                            fullName: 'ضابط النظام',
+                            role: 'user',
+                            rank: 'ملازم',
+                            createdAt: new Date().toISOString()
+                        }
+                    ];
+                    
+                    localStorage.setItem(this.keys.users, JSON.stringify(defaultUsers));
+                }
+
+                // Initialize settings
+                if (!localStorage.getItem(this.keys.systemSettings)) {
+                    const defaultSettings = {
+                        systemVersion: '2.0',
+                        lastBackup: null,
+                        securityLevel: 'high'
+                    };
+                    localStorage.setItem(this.keys.systemSettings, JSON.stringify(defaultSettings));
+                }
+            }
+
+            // Enhanced User Management
+            getUsers() {
+                return JSON.parse(localStorage.getItem(this.keys.users) || '[]');
+            }
+
+            getUserByUsername(username) {
+                return this.getUsers().find(user => user.username === username);
+            }
+
+            addUser(userData) {
+                const users = this.getUsers();
+                const newUser = {
+                    id: `user-${Date.now()}`,
+                    ...userData,
+                    createdAt: new Date().toISOString()
+                };
+                users.push(newUser);
+                localStorage.setItem(this.keys.users, JSON.stringify(users));
+                return newUser;
+            }
+
+            deleteUser(userId) {
+                const users = this.getUsers().filter(user => user.id !== userId);
+                localStorage.setItem(this.keys.users, JSON.stringify(users));
+            }
+
+            // Enhanced Personnel Management
+            getPersonnel() {
+                return JSON.parse(localStorage.getItem(this.keys.personnel) || '[]');
+            }
+
+            addPersonnel(data) {
+                const personnel = this.getPersonnel();
+                const newRecord = {
+                    id: `person-${Date.now()}`,
+                    ...data,
+                    status: 'active',
+                    createdAt: new Date().toISOString(),
+                    lastUpdated: new Date().toISOString()
+                };
+                personnel.push(newRecord);
+                localStorage.setItem(this.keys.personnel, JSON.stringify(personnel));
+                this.updateSystemActivity('ADD_PERSONNEL', newRecord.name);
+                return newRecord;
+            }
+
+            updatePersonnel(id, updates) {
+                const personnel = this.getPersonnel();
+                const index = personnel.findIndex(p => p.id === id);
+                if (index !== -1) {
+                    personnel[index] = { 
+                        ...personnel[index], 
+                        ...updates,
+                        lastUpdated: new Date().toISOString()
+                    };
+                    localStorage.setItem(this.keys.personnel, JSON.stringify(personnel));
+                    this.updateSystemActivity('UPDATE_PERSONNEL', personnel[index].name);
+                }
+            }
+
+            deletePersonnel(id) {
+                const personnel = this.getPersonnel();
+                const deletedPerson = personnel.find(p => p.id === id);
+                const filteredPersonnel = personnel.filter(p => p.id !== id);
+                localStorage.setItem(this.keys.personnel, JSON.stringify(filteredPersonnel));
+                if (deletedPerson) {
+                    this.updateSystemActivity('DELETE_PERSONNEL', deletedPerson.name);
+                }
+            }
+
+            // Session Management
+            getCurrentUser() {
+                return JSON.parse(localStorage.getItem(this.keys.currentUser) || 'null');
+            }
+
+            setCurrentUser(user) {
+                localStorage.setItem(this.keys.currentUser, JSON.stringify(user));
+                this.updateSystemActivity('LOGIN', user.fullName);
+            }
+
+            logout() {
+                const user = this.getCurrentUser();
+                if (user) {
+                    this.updateSystemActivity('LOGOUT', user.fullName);
+                }
+                localStorage.removeItem(this.keys.currentUser);
+            }
+
+            // System Activity Tracking
+            updateSystemActivity(action, target) {
+                const settings = JSON.parse(localStorage.getItem(this.keys.systemSettings) || '{}');
+                if (!settings.activities) settings.activities = [];
+                
+                settings.activities.unshift({
+                    action,
+                    target,
+                    timestamp: new Date().toISOString(),
+                    user: this.getCurrentUser()?.fullName || 'نظام'
+                });
+
+                // Keep only last 100 activities
+                if (settings.activities.length > 100) {
+                    settings.activities = settings.activities.slice(0, 100);
+                }
+
+                localStorage.setItem(this.keys.systemSettings, JSON.stringify(settings));
+            }
+
+            // Enhanced Data Management
+            exportData() {
+                return {
+                    users: this.getUsers(),
+                    personnel: this.getPersonnel(),
+                    settings: JSON.parse(localStorage.getItem(this.keys.systemSettings) || '{}'),
+                    exportDate: new Date().toISOString(),
+                    version: '2.0'
+                };
+            }
+
+            clearAllData() {
+                Object.values(this.keys).forEach(key => {
+                    localStorage.removeItem(key);
+                });
+                this.initDefaults();
+            }
+
+            // Statistics
+            getStatistics() {
+                const personnel = this.getPersonnel();
+                const users = this.getUsers();
+                
+                return {
+                    totalPersonnel: personnel.length,
+                    averagePoints: personnel.length > 0 
+                        ? Math.round(personnel.reduce((sum, p) => sum + (p.points || 0), 0) / personnel.length)
+                        : 0,
+                    topPerformers: personnel.filter(p => (p.points || 0) >= 80).length,
+                    registeredUsers: users.length,
+                    systemsByCount: {
+                        lakhwiya: personnel.filter(p => p.systemType === 'lakhwiya').length,
+                        traffic: personnel.filter(p => p.systemType === 'traffic').length,
+                        special_forces: personnel.filter(p => p.systemType === 'special_forces').length,
+                        fourth_system: personnel.filter(p => p.systemType === 'fourth_system').length
+                    }
+                };
+            }
+        }
+
+        // Initialize Enhanced Database
+        const db = new MilitaryDB();
+        let currentUser = null;
+
+        const systemNames = {
+            'lakhwiya': 'وحدة لخويا',
+            'traffic': 'شرطة المرور',
+            'special_forces': 'القوات الخاصة',
+            'fourth_system': 'الوحدة المساندة'
+        };
+
+const rankNames = {
+    'first_team': 'فريق أول',
+    'team': 'فريق',
+    'brigadier': 'لواء',
+    'brigadier_general': 'عميد',
+    'colonel': 'عقيد',
+    'lieutenant_colonel': 'مقدم',
+    'major': 'رائد',
+    'captain': 'نقيب',
+    'first_lieutenant': 'ملازم أول',
+    'second_lieutenant': 'ملازم ثاني',
+    'officer_candidate': 'مرشح ضابط',
+    'first_agent': 'وكيل أول',
+    'second_agent': 'وكيل ثاني',
+    'sergeant': 'رقيب',
+    'corporal': 'عريف',
+    'agent_corporal': 'وكيل عريف',
+    'soldier': 'جندي'
+};
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            setupEventListeners();
+            checkCurrentUser();
+        });
+
+        function setupEventListeners() {
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+            document.getElementById('register-form').addEventListener('submit', handleRegister);
+            document.getElementById('personnel-form').addEventListener('submit', handleAddPersonnel);
+            
+            document.getElementById('show-register').addEventListener('click', () => {
+                document.getElementById('login-form-container').classList.add('hidden');
+                document.getElementById('register-form-container').classList.remove('hidden');
+            });
+            
+            document.getElementById('show-login').addEventListener('click', () => {
+                document.getElementById('register-form-container').classList.add('hidden');
+                document.getElementById('login-form-container').classList.remove('hidden');
+            });
+        }
+
+        function checkCurrentUser() {
+            currentUser = db.getCurrentUser();
+            if (currentUser) {
+                showMainApp();
+            } else {
+                showLoginScreen();
+            }
+        }
+
+        function showLoginScreen() {
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+        }
+
+        function showMainApp() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            
+            document.getElementById('user-display-name').textContent = currentUser.fullName;
+            document.getElementById('user-role').textContent = currentUser.role === 'admin' ? 'القائد العام' : 'ضابط النظام';
+            
+            if (currentUser.role === 'admin') {
+                document.getElementById('admin-panel').classList.remove('hidden');
+                document.getElementById('add-personnel-btn').classList.remove('hidden');
+                document.getElementById('add-first-personnel-btn').classList.remove('hidden');
+                document.getElementById('welcome-message').textContent = 'لديك صلاحيات كاملة كقائد عام للنظام العسكري';
+            } else {
+                document.getElementById('admin-panel').classList.add('hidden');
+                document.getElementById('add-personnel-btn').classList.add('hidden');
+                document.getElementById('add-first-personnel-btn').classList.add('hidden');
+                document.getElementById('welcome-message').textContent = 'لديك صلاحيه المشاهدة فقط';
+            }
+            
+            renderPersonnelTable();
+            updateStats();
+            
+            // Initialize icons after content load
+            setTimeout(() => {
+                lucide.createIcons();
+            }, 100);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            const errorDiv = document.getElementById('login-error');
+            
+            try {
+                const user = db.getUserByUsername(username);
+                
+                if (!user || user.password !== password) {
+                    throw new Error('اسم المستخدم أو كلمة المرور غير صحيحة');
+                }
+                
+                currentUser = user;
+                db.setCurrentUser(user);
+                showMainApp();
+                
+            } catch (error) {
+                errorDiv.textContent = error.message;
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('register-username').value;
+            const fullName = document.getElementById('register-fullname').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const errorDiv = document.getElementById('register-error');
+            const successDiv = document.getElementById('register-success');
+            
+            try {
+                errorDiv.classList.add('hidden');
+                successDiv.classList.add('hidden');
+                
+                if (password !== confirmPassword) {
+                    throw new Error('كلمات المرور غير متطابقة');
+                }
+                
+                if (password.length < 6) {
+                    throw new Error('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                }
+                
+                if (db.getUserByUsername(username)) {
+                    throw new Error('اسم المستخدم موجود مسبقاً');
+                }
+                
+                db.addUser({
+                    username,
+                    fullName,
+                    password,
+                    role: 'user',
+                    rank: 'ملازم'
+                });
+                
+                successDiv.textContent = 'تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.';
+                successDiv.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    document.getElementById('show-login').click();
+                    document.getElementById('register-form').reset();
+                    successDiv.classList.add('hidden');
+                }, 3000);
+                
+            } catch (error) {
+                errorDiv.textContent = error.message;
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        function renderPersonnelTable(systemFilter = '', searchTerm = '') {
+            const tbody = document.getElementById('personnel-table');
+            const noPersonnelDiv = document.getElementById('no-personnel');
+            
+            let personnelData = db.getPersonnel();
+            
+            if (systemFilter) {
+                personnelData = personnelData.filter(person => person.systemType === systemFilter);
+            }
+            
+            if (searchTerm) {
+                personnelData = personnelData.filter(person => 
+                    person.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    person.militaryId.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+            
+            if (personnelData.length === 0) {
+                tbody.innerHTML = '';
+                noPersonnelDiv.classList.remove('hidden');
+                return;
+            }
+            
+            noPersonnelDiv.classList.add('hidden');
+            
+            tbody.innerHTML = personnelData.map(person => `
+                <tr class="fade-in hover:bg-gray-50 transition-colors">
+                    <td class="font-mono font-bold">${person.militaryId}</td>
+                    <td class="font-semibold">${person.name}</td>
+                    <td>
+                        <span class="badge badge-warning">
+                            <i data-lucide="award" class="w-3 h-3"></i>
+                            ${rankNames[person.rank]}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge badge-success">
+                            ${systemNames[person.systemType]}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="font-bold text-2xl ${person.points >= 80 ? 'text-green-600' : person.points >= 60 ? 'text-yellow-600' : 'text-red-600'}">
+                            ${person.points}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge ${person.status === 'active' ? 'badge-success' : 'badge-danger'}">
+                            <i data-lucide="${person.status === 'active' ? 'check-circle' : 'x-circle'}" class="w-3 h-3"></i>
+                            ${person.status === 'active' ? 'نشط' : 'غير نشط'}
+                        </span>
+                    </td>
+                    <td class="text-sm">${new Date(person.createdAt).toLocaleDateString('ar-SA')}</td>
+                    <td class="text-sm font-medium">${person.createdBy || 'النظام'}</td>
+                    <td>
+                        ${currentUser.role === 'admin' ? `
+                            <div class="flex gap-2">
+                                <button class="text-blue-600 hover:text-blue-800 p-2 rounded-lg hover:bg-blue-50 transition-colors" 
+                                        onclick="editPersonnel('${person.id}', '${person.name}')" 
+                                        title="تعديل">
+                                    <i data-lucide="edit" class="h-4 w-4"></i>
+                                </button>
+                                <button class="text-red-600 hover:text-red-800 p-2 rounded-lg hover:bg-red-50 transition-colors" 
+                                        onclick="deletePersonnel('${person.id}', '${person.name}')"
+                                        title="حذف">
+                                    <i data-lucide="trash-2" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                        ` : `
+                            <span class="text-gray-400 text-sm font-medium">
+                                <i data-lucide="eye" class="inline w-4 h-4 ml-1"></i>
+                                للمشاهدة فقط
+                            </span>
+                        `}
+                    </td>
+                </tr>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function updateStats() {
+            const stats = db.getStatistics();
+            
+            document.getElementById('total-personnel').textContent = stats.totalPersonnel;
+            document.getElementById('average-points').textContent = stats.averagePoints;
+            document.getElementById('top-performers').textContent = stats.topPerformers;
+            document.getElementById('registered-users').textContent = stats.registeredUsers;
+            
+            Object.keys(systemNames).forEach(system => {
+                document.getElementById(`${system}-count`).textContent = stats.systemsByCount[system] || 0;
+            });
+        }
+
+        function selectSystem(systemId) {
+            document.querySelectorAll('.system-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            document.querySelector(`[data-system="${systemId}"]`).classList.add('selected');
+            document.getElementById('system-filter').value = systemId;
+            filterPersonnel();
+        }
+
+        function filterPersonnel() {
+            const selectedSystem = document.getElementById('system-filter').value;
+            const searchTerm = document.getElementById('search-input').value;
+            renderPersonnelTable(selectedSystem, searchTerm);
+        }
+
+        function searchPersonnel() {
+            const searchTerm = document.getElementById('search-input').value;
+            const selectedSystem = document.getElementById('system-filter').value;
+            renderPersonnelTable(selectedSystem, searchTerm);
+        }
+
+        function showAddPersonnelModal() {
+            if (currentUser.role !== 'admin') {
+                alert('🚫 ليس لديك صلاحية لإضافة الأفراد - للمشاهدة فقط');
+                return;
+            }
+            document.getElementById('add-personnel-modal').classList.remove('hidden');
+        }
+
+        function hideAddPersonnelModal() {
+            document.getElementById('add-personnel-modal').classList.add('hidden');
+            document.getElementById('personnel-form').reset();
+            document.getElementById('personnel-error').classList.add('hidden');
+        }
+
+        function handleAddPersonnel(e) {
+            e.preventDefault();
+            
+            const militaryId = document.getElementById('military-id').value;
+            const name = document.getElementById('name').value;
+            const rank = document.getElementById('rank').value;
+            const systemType = document.getElementById('system-type').value;
+            const points = parseInt(document.getElementById('points').value) || 0;
+            const errorDiv = document.getElementById('personnel-error');
+            
+            try {
+                errorDiv.classList.add('hidden');
+                
+                const existingPersonnel = db.getPersonnel();
+                if (existingPersonnel.some(p => p.militaryId === militaryId)) {
+                    throw new Error('الرقم العسكري موجود مسبقاً في النظام');
+                }
+                
+                if (points < 0 || points > 100) {
+                    throw new Error('نقاط الأداء يجب أن تكون بين 0 و 100');
+                }
+                
+                db.addPersonnel({
+                    militaryId,
+                    name,
+                    rank,
+                    systemType,
+                    points,
+                    createdBy: currentUser.fullName
+                });
+                
+                hideAddPersonnelModal();
+                renderPersonnelTable();
+                updateStats();
+                
+                // Show success message
+                const successMsg = document.createElement('div');
+                successMsg.className = 'fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                successMsg.innerHTML = `
+                    <i data-lucide="check-circle" class="inline w-5 h-5 ml-2"></i>
+                    تم تسجيل الفرد بنجاح
+                `;
+                document.body.appendChild(successMsg);
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    successMsg.remove();
+                }, 3000);
+                
+            } catch (error) {
+                errorDiv.textContent = error.message;
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        function editPersonnel(id, currentName) {
+            if (currentUser.role !== 'admin') {
+                alert('🚫 ليس لديك صلاحية لتعديل بيانات الأفراد - للمشاهدة فقط');
+                return;
+            }
+            const newName = prompt('الاسم الجديد:', currentName);
+            if (newName && newName !== currentName) {
+                db.updatePersonnel(id, { name: newName });
+                renderPersonnelTable();
+                
+                // Show update message
+                const updateMsg = document.createElement('div');
+                updateMsg.className = 'fixed top-4 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                updateMsg.innerHTML = `
+                    <i data-lucide="edit" class="inline w-5 h-5 ml-2"></i>
+                    تم تحديث البيانات بنجاح
+                `;
+                document.body.appendChild(updateMsg);
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    updateMsg.remove();
+                }, 3000);
+            }
+        }
+
+        function deletePersonnel(id, name) {
+            if (currentUser.role !== 'admin') {
+                alert('🚫 ليس لديك صلاحية لحذف الأفراد - للمشاهدة فقط');
+                return;
+            }
+            if (confirm(`⚠️ هل أنت متأكد من حذف السجل الخاص بـ "${name}"؟\n\nهذا الإجراء لا يمكن التراجع عنه.`)) {
+                db.deletePersonnel(id);
+                renderPersonnelTable();
+                updateStats();
+                
+                // Show delete message
+                const deleteMsg = document.createElement('div');
+                deleteMsg.className = 'fixed top-4 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                deleteMsg.innerHTML = `
+                    <i data-lucide="trash-2" class="inline w-5 h-5 ml-2"></i>
+                    تم حذف السجل بنجاح
+                `;
+                document.body.appendChild(deleteMsg);
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    deleteMsg.remove();
+                }, 3000);
+            }
+        }
+
+        function showUserManagement() {
+            const users = db.getUsers();
+            const usersList = document.getElementById('users-list');
+            
+            usersList.innerHTML = users.map(user => `
+                <div class="user-item">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-military-gold rounded-full flex items-center justify-center">
+                                <i data-lucide="${user.role === 'admin' ? 'crown' : 'user'}" class="w-6 h-6 text-military-dark"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">${user.fullName}</h4>
+                                <p class="text-sm text-military-gray">@${user.username} - ${user.role === 'admin' ? 'القائد العام' : 'ضابط النظام'}</p>
+                                <p class="text-xs text-military-gray">
+                                    <i data-lucide="calendar" class="inline w-3 h-3 ml-1"></i>
+                                    ${new Date(user.createdAt).toLocaleDateString('ar-SA')}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        ${user.id !== currentUser.id ? `
+                            <button class="btn btn-danger" onclick="deleteUserConfirm('${user.id}', '${user.fullName}')">
+                                <i data-lucide="trash-2" class="h-4 w-4"></i>
+                                حذف
+                            </button>
+                        ` : `
+                            <span class="text-military-gold font-semibold">
+                                <i data-lucide="star" class="inline w-4 h-4 ml-1"></i>
+                                الحساب الحالي
+                            </span>
+                        `}
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('user-management-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function hideUserManagement() {
+            document.getElementById('user-management-modal').classList.add('hidden');
+        }
+
+        function deleteUserConfirm(userId, userName) {
+            if (confirm(`⚠️ هل أنت متأكد من حذف المستخدم "${userName}"؟\n\nسيتم حذف الحساب نهائياً من النظام.`)) {
+                db.deleteUser(userId);
+                showUserManagement();
+                updateStats();
+                
+                // Show delete message
+                const deleteMsg = document.createElement('div');
+                deleteMsg.className = 'fixed top-4 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                deleteMsg.innerHTML = `
+                    <i data-lucide="user-x" class="inline w-5 h-5 ml-2"></i>
+                    تم حذف المستخدم بنجاح
+                `;
+                document.body.appendChild(deleteMsg);
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    deleteMsg.remove();
+                }, 3000);
+            }
+        }
+
+        function exportData() {
+            const data = db.exportData();
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `eastern-military-system-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            // Show export message
+            const exportMsg = document.createElement('div');
+            exportMsg.className = 'fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            exportMsg.innerHTML = `
+                <i data-lucide="download" class="inline w-5 h-5 ml-2"></i>
+                تم تصدير البيانات بنجاح
+            `;
+            document.body.appendChild(exportMsg);
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                exportMsg.remove();
+            }, 3000);
+        }
+
+        function clearAllData() {
+            if (confirm('⚠️ تحذير خطير!\n\nسيتم حذف جميع البيانات نهائياً بما في ذلك:\n• جميع سجلات الأفراد\n• جميع المستخدمين\n• جميع الإعدادات\n\nهل أنت متأكد من المتابعة؟')) {
+                if (confirm('🚨 تأكيد أخير!\n\nهذا الإجراء لا يمكن التراجع عنه أبداً.\nجميع البيانات ستفقد للأبد.\n\nهل تريد المتابعة؟')) {
+                    db.clearAllData();
+                    alert('✅ تم مسح جميع البيانات.\nسيتم إعادة تشغيل النظام الآن.');
+                    logout();
+                }
+            }
+        }
+
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج من النظام؟')) {
+                db.logout();
+                currentUser = null;
+                showLoginScreen();
+                
+                // Clear any selected systems
+                document.querySelectorAll('.system-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                // Reset filters
+                document.getElementById('system-filter').value = '';
+                document.getElementById('search-input').value = '';
+            }
+        }
+
+        // Additional utility functions
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('ar-SA', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        function generateReport() {
+            const stats = db.getStatistics();
+            const personnel = db.getPersonnel();
+            
+            console.log('Military System Report:', {
+                statistics: stats,
+                personnel: personnel,
+                generatedAt: new Date().toISOString()
+            });
+        }
+
+        // Auto-save functionality
+        setInterval(() => {
+            if (currentUser) {
+                // Auto-save session every 5 minutes
+                localStorage.setItem('eastern_military_last_activity', new Date().toISOString());
+            }
+        }, 300000); // 5 minutes
+
+        // Initialize app with smooth loading
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+            setTimeout(() => {
+                lucide.createIcons();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
